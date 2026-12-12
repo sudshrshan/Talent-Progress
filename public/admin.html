@@ -225,14 +225,22 @@ $('el').addEventListener('click',async e=>{const b=e.target.closest('button[data
  await fetch('/api/admin/enquiries?id='+encodeURIComponent(b.dataset.id),{method:'DELETE'});loadEnq()});
 
 /* AI suggestions: opens the assistant in a new tab with a prepared request */
-const AI_URL='https://claude.ai/new?q=';
-const FIRM='a boutique HR consulting firm run by Shreyas Panot (MBA-HR) that helps growing businesses with hiring, HR policy, training and team structure';
-const TOP={
- notice:'Suggest 5 website notice ideas for '+FIRM+'. For each give a title and a two-sentence message for clients.',
- webinar:'Write a short website announcement for a free webinar from '+FIRM+'. Include a title, a two-sentence description and 3 agenda bullets.',
- policy:'Write a short notice for the website of '+FIRM+' announcing an updated HR policy document that clients can download as a PDF. Keep it friendly and clear.',
- post:'Write a LinkedIn post for '+FIRM+' sharing a practical HR tip for founders. Keep it under 120 words.'};
-const aiReply=m=>AI_URL+encodeURIComponent('Draft a short, warm and professional reply from '+FIRM+' to this enquiry received through the website contact form. Suggest a short intro call. Enquiry: "'+String(m).slice(0,1500)+'"');
+const AI_URL = 'https://chatgpt.com/?q=';
+
+const FIRM = 'a boutique HR consulting firm run by Shreyas Panot (MBA-HR) that helps growing businesses with hiring, HR policy, training and team structure';
+
+const TOP = {
+  notice: 'Suggest 5 website notice ideas for ' + FIRM + '. For each give a title and a two-sentence message for clients.',
+  webinar: 'Write a short website announcement for a free webinar from ' + FIRM + '. Include a title, a two-sentence description and 3 agenda bullets.',
+  policy: 'Write a short notice for the website of ' + FIRM + ' announcing an updated HR policy document that clients can download as a PDF. Keep it friendly and clear.',
+  post: 'Write a LinkedIn post for ' + FIRM + ' sharing a practical HR tip for founders. Keep it under 120 words.'
+};
+
+const aiReply = m => AI_URL + encodeURIComponent(
+  'Draft a short, warm and professional reply from ' + FIRM +
+  ' to this enquiry received through the website contact form. Suggest a short intro call. Enquiry: "' +
+  String(m).slice(0, 1500) + '"'
+);
 function aiLink(){const x=$('aix').value.trim();return AI_URL+encodeURIComponent(TOP[$('ait').value]+(x?' Extra context: '+x:''))}
 ['ait','aix'].forEach(i=>$(i).addEventListener('input',()=>{$('aigo').href=aiLink()}));
 $('aigo').addEventListener('click',()=>{$('aigo').href=aiLink()});$('aigo').href=aiLink();
