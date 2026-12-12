@@ -1,0 +1,8 @@
+{
+  "name": "hr-consulting-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website and contact backend for a boutique HR consulting firm (zero dependencies)",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
