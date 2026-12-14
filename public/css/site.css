@@ -337,3 +337,34 @@ footer .fsoc a:hover{color:var(--saffron);border-color:var(--saffron)}
 .lg:hover span{opacity:1;color:#fff}
 @keyframes lgs{to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){.lgw{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.lgt{animation:none}.lgt[aria-hidden]{display:none}}
+
+/* WhatsApp updates popup */
+.wp{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;width:min(340px,calc(100vw - 32px));padding:18px 18px 16px;border-radius:22px;color:#F6EFDF;background:linear-gradient(160deg,#0F1936,#16254F 70%,#0D1630);border:1px solid rgba(217,164,65,.45);box-shadow:0 30px 60px -20px rgba(0,0,0,.75);opacity:0;transform:translateY(18px) scale(.97);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.wp.on{opacity:1;transform:none}
+.wp{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+body:has(#wa:not([hidden])) .wp{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+.wp-x{position:absolute;top:8px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#C5CCE0;font-size:1.5rem;line-height:1;cursor:pointer}
+.wp-x:hover{color:#fff;background:rgba(255,255,255,.08)}
+.wp-h{display:flex;gap:12px;align-items:flex-start;padding-right:22px}
+.wp-i{flex:none;width:42px;height:42px;border-radius:50%;background:#25D366;display:grid;place-items:center}
+.wp-h strong{display:block;font:600 1.25rem/1.15 var(--display);margin-bottom:4px}
+.wp-h span span,.wp-h div>span{display:block;font-size:.86rem;line-height:1.45;color:#A9B2CC}
+.wp-b{display:flex;align-items:center;gap:14px;margin-top:14px}
+.wp-go{flex:1;text-align:center;text-decoration:none;background:#25D366;color:#06210F;font-weight:600;font-size:.94rem;padding:12px 14px;border-radius:999px;transition:transform .15s,box-shadow .25s}
+.wp-go:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(37,211,102,.8)}
+.wp-qr{width:84px;height:84px;border-radius:10px;background:#fff;padding:4px;flex:none}
+@media(max-width:700px){.wp-qr{display:none}}
+@media(prefers-reduced-motion:reduce){.wp{transition:opacity .2s;transform:none}}
+
+/* fixed WhatsApp logo */
+.wpf{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:65;width:64px;height:64px;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));transition:transform .2s}
+.wpf svg{display:block;width:100%;height:100%}
+.wpf:hover{transform:scale(1.08)}
+.wpf:focus-visible{outline:3px solid #E6BD62;outline-offset:3px;border-radius:50%}
+.wpf-t{position:absolute;right:72px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#0F1936;color:#F6EFDF;border:1px solid rgba(217,164,65,.45);padding:7px 14px;border-radius:999px;font-size:.84rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.wpf:hover .wpf-t,.wpf:focus-visible .wpf-t{opacity:1}
+body:has(#wa:not([hidden])) .wpf{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+@media(hover:none){.wpf-t{display:none}}
+@media(max-width:480px){.wpf{width:58px;height:58px;right:10px}}
+@media(prefers-reduced-motion:no-preference){.wpf::after{content:"";position:absolute;inset:6px;border-radius:50%;z-index:-1;box-shadow:0 0 0 0 rgba(37,211,102,.5);animation:wpfp 2.6s ease-out infinite}}
+@keyframes wpfp{70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
