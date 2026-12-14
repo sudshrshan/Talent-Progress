@@ -323,3 +323,17 @@ footer .fsoc a:hover{color:var(--saffron);border-color:var(--saffron)}
 .pc .im img{filter:saturate(.92) contrast(1.04)}
 .dim::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,16,32,0) 50%,rgba(10,16,32,.5) 100%),linear-gradient(135deg,rgba(217,164,65,.12),transparent 55%)}
 @media(max-width:900px){.ph2{max-width:220px}}
+
+/* founder's organisations: sliding logo strip */
+.lgw{display:flex;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:linear-gradient(165deg,rgba(96,124,230,.12),rgba(20,32,68,.3));padding:26px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lgt{display:flex;flex:none;align-items:center;list-style:none;margin:0;padding:0;min-width:100%;justify-content:space-around;gap:clamp(36px,6vw,80px);padding-right:clamp(36px,6vw,80px);animation:lgs 28s linear infinite}
+.lgw:hover .lgt{animation-play-state:paused}
+.lg{flex:none;display:flex;align-items:center;gap:12px;min-height:56px}
+.lg img{height:64px;width:auto;max-width:220px;object-fit:contain;display:block;background:#fff;border-radius:14px;padding:6px 12px;box-shadow:0 10px 24px -14px rgba(0,0,0,.7)}
+.lg img+span{display:none}
+.lg span{display:grid;line-height:1.15;white-space:nowrap;color:#E9E1CD;opacity:.82;transition:opacity .3s,color .3s}
+.lg span b{font:600 clamp(1.25rem,2vw,1.6rem) var(--display)}
+.lg span small{font:600 .62rem var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--saffron);margin-top:4px}
+.lg:hover span{opacity:1;color:#fff}
+@keyframes lgs{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.lgw{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.lgt{animation:none}.lgt[aria-hidden]{display:none}}
