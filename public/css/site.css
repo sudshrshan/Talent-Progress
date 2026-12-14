@@ -204,9 +204,9 @@ td{color:#D9DEEE}
 
 /* founder */
 .fd{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:start}
-.ph2{position:relative;max-width:400px}
-.ph2 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:30px;display:block;border:2px solid var(--saffron);box-shadow:0 30px 60px -30px rgba(176,122,30,.55)}
-.ph2::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--saffron);border-radius:30px;z-index:-1;opacity:.5}
+.ph2{position:relative;max-width:260px}
+.ph2 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:26px;display:block;border:2px solid var(--saffron);box-shadow:0 30px 60px -30px rgba(176,122,30,.55)}
+.ph2::after{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid var(--saffron);border-radius:26px;z-index:-1;opacity:.5}
 .fd h3{font-size:2.4rem;margin-top:26px}
 .role{font:600 .78rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--saffron);margin-top:6px}
 .fd p{color:var(--muted)}
@@ -315,3 +315,11 @@ footer .fsoc a:hover{color:var(--saffron);border-color:var(--saffron)}
 .jmeta{color:#8F99B8;font-size:.9rem;margin-top:6px}
 @media(max-width:960px){.jpanel{columns:2}}
 @media(max-width:620px){.jfields{grid-template-columns:1fr}.jfld+.jfld{border-width:2px 0 0;margin:0 20px;padding-block:12px}.jpanel{columns:1;padding:20px}.jlist .ni{grid-template-columns:1fr}.jbar .btn{width:100%}}
+
+/* real-world card photos: navy tint + gold glow so photos match the theme */
+.pc .im::before,.dim{position:relative}
+.pc .im::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,16,32,.05) 40%,rgba(10,16,32,.55) 100%),linear-gradient(135deg,rgba(217,164,65,.14),transparent 55%)}
+.pc .im::after{z-index:2}
+.pc .im img{filter:saturate(.92) contrast(1.04)}
+.dim::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,16,32,0) 50%,rgba(10,16,32,.5) 100%),linear-gradient(135deg,rgba(217,164,65,.12),transparent 55%)}
+@media(max-width:900px){.ph2{max-width:220px}}

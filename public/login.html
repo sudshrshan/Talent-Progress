@@ -10,8 +10,9 @@
 <style>
 :root{--ink:#F6EFDF;--muted:#A9B2CC;--gold:linear-gradient(135deg,#F1D68C 0%,#D4A13F 48%,#B07A1E 100%);--display:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:var(--ink);font:400 16px/1.6 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:400 16px/1.6 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
 background:radial-gradient(60% 60% at 85% 10%,rgba(217,164,65,.22),transparent 60%),radial-gradient(50% 60% at 0 100%,rgba(70,90,190,.3),transparent 60%),linear-gradient(160deg,#0B1224,#142044 60%,#0D1630)}
+main.mid{flex:1;display:grid;place-items:center;padding:32px 24px}
 .box{width:100%;max-width:420px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(217,164,65,.32);border-radius:28px;padding:38px 32px 34px;backdrop-filter:blur(10px);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
 .badge{width:64px;height:64px;margin:0 auto 14px;display:block}
 h1{margin:0;text-align:center;font:600 2.1rem var(--display);letter-spacing:.01em}
@@ -29,10 +30,19 @@ button.go:disabled{opacity:.6;cursor:wait;transform:none}
 .back{display:block;text-align:center;margin-top:18px;color:var(--muted);font-size:.9rem;text-decoration:none}
 .back:hover{color:#E6BD62}
 :focus-visible{outline:3px solid #E6BD62;outline-offset:2px}
+.sh{position:sticky;top:0;z-index:10;background:rgba(10,16,32,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(217,164,65,.28);padding-top:env(safe-area-inset-top,0px)}
+.sh .in{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,32px);height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sh img{height:40px;width:auto;display:block}
+.sh a.pill{color:#C5CCE0;text-decoration:none;font-size:.9rem;padding:8px 16px;border:1px solid rgba(217,164,65,.4);border-radius:999px;transition:all .2s}
+.sh a.pill:hover{color:#1A1405;background:var(--gold);border-color:transparent}
+.sf{background:#070C1A;border-top:1px solid rgba(217,164,65,.28);color:#A9B2CC;font-size:.88rem;padding:22px 0 calc(22px + env(safe-area-inset-bottom,0px))}
+.sf .in{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,32px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.sf a{color:#A9B2CC;text-decoration:none;margin-left:18px}.sf a:first-child{margin-left:0}.sf a:hover{color:#E6BD62}
 </style>
 </head>
 <body>
-<main class="box">
+<header class="sh"><div class="in"><a href="/" aria-label="Talent Progress HR Advisory, home"><img src="/img/logo.png" alt="Talent Progress HR Advisory" width="196" height="40"></a><a class="pill" href="/">&larr; Back to website</a></div></header>
+<main class="mid"><div class="box">
  <svg class="badge" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D68C"/><stop offset=".5" stop-color="#D4A13F"/><stop offset="1" stop-color="#B07A1E"/></linearGradient></defs><path d="M16 2.5 4.5 7v8.2c0 7.1 4.9 12.6 11.5 14.3 6.6-1.7 11.5-7.2 11.5-14.3V7L16 2.5Z" stroke="url(#gg)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16" cy="12.5" r="3.6" fill="url(#gg)"/><path d="M9.6 22.2c1-3.4 3.5-5 6.4-5s5.4 1.6 6.4 5" stroke="url(#gg)" stroke-width="1.5" stroke-linecap="round"/></svg>
  <h1>Administrator</h1>
  <div class="sub">Talent Progress</div>
@@ -45,7 +55,8 @@ button.go:disabled{opacity:.6;cursor:wait;transform:none}
   <p class="er" id="er" role="alert"></p>
  </form>
  <a class="back" href="/">&larr; Back to website</a>
-</main>
+</div></main>
+<footer class="sf"><div class="in"><span>&copy; 2026 Talent Progress HR Advisory &middot; Administrator area</span><span><a href="/">Website</a><a href="/contact">Contact</a></span></div></footer>
 <script>
 const $=id=>document.getElementById(id);
 $('eye').onclick=()=>{const s=$('p').type==='password';$('p').type=s?'text':'password';$('eye').textContent=s?'Hide':'Show';$('eye').setAttribute('aria-label',s?'Hide password':'Show password')};
