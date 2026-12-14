@@ -413,6 +413,8 @@ async function handle(req, res) {
 
   // Static files (with path traversal protection)
   let rel = decodeURIComponent(p === '/' ? '/index.html' : p);
+  if (rel.length > 1 && rel.endsWith('/')) rel = rel.slice(0, -1);
+  if (!path.extname(rel)) rel += '.html'; // clean URLs: /services -> services.html
   const file = path.normalize(path.join(PUBLIC, rel));
   if (!file.startsWith(PUBLIC + path.sep) || ['admin.html', 'login.html'].includes(path.basename(file)))
     return send(res, 404, 'Not found', 'text/plain');
