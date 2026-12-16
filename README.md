@@ -3,7 +3,6 @@
 Zero-dependency Node.js site: public website + contact API + password-protected admin.
 
 ## Run
-    cp .env.example .env     # set ADMIN_PASSWORD
     npm start                # http://localhost:3000
 
 ## Admin (`/admin`, first login: ADMIN_USER / ADMIN_PASSWORD from .env)
