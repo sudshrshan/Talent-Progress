@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administrator | Talent Progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500..700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBF6EC;--paper2:#F4ECDB;--surface:#FFFDF8;--ink:#0E1530;--muted:#5A6075;--line:#E8DDC6;--cobalt:#9A6B12;--gold:linear-gradient(135deg,#F1D68C 0%,#D4A13F 48%,#B07A1E 100%);--on:#1A1405;--red:#c0392b;--ok:#17803d;--display:"Cormorant Garamond",Georgia,serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--paper:#0A1020;--paper2:#0E1630;--surface:#111A33;--ink:#F6EFDF;--muted:#A3ADC8;--line:#222D50;--cobalt:#E6C26E;--red:#ff8a80;--ok:#6fdc9a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:60px;-webkit-font-smoothing:antialiased}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(160deg,#0B1224 0%,#142044 60%,#0D1630 100%);border-bottom:1px solid rgba(217,164,65,.3);color:#F6EFDF;position:sticky;top:0;z-index:20}
+header .w{display:flex;justify-content:space-between;align-items:center;height:68px}
+.who{display:flex;align-items:center;gap:12px;font:600 1.45rem var(--display);letter-spacing:.02em}
+.who svg{width:34px;height:34px;flex:none}
+.who small{display:block;font:600 .62rem "Inter",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#E6BD62;line-height:1;margin-top:3px}
+.who span{line-height:1}
+header a{color:#C5CCE0;text-decoration:none;font-size:.92rem;padding:8px 16px;border:1px solid rgba(217,164,65,.4);border-radius:999px;transition:all .2s}
+header a:hover{color:#1A1405;background:var(--gold);border-color:transparent}
+.tabs{display:flex;gap:8px;margin:28px 0 22px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 20px;border-radius:999px;cursor:pointer;font:500 .93rem inherit;font-family:inherit;transition:all .2s}
+.tabs button:hover{border-color:#D4A13F}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--on);border-color:transparent;font-weight:600;box-shadow:0 10px 22px -12px rgba(176,122,30,.8)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;margin:14px 0;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:#D4A13F}
+h1,h2{margin:0 0 6px;font-family:var(--display);font-weight:600;letter-spacing:-.01em}h2{font-size:1.7rem}
+.m{color:var(--muted);font-size:.88rem}
+label{display:block;font-weight:600;font-size:.88rem;margin:16px 0 6px}
+input[type=text],textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit}
+input[type=file]{width:100%;padding:12px;border:1.5px dashed #D4A13F;border-radius:12px;background:var(--paper);color:var(--ink);font:inherit}
+:focus-visible{outline:3px solid #D4A13F;outline-offset:2px}
+.b{border:0;background:var(--gold);color:var(--on);padding:12px 26px;border-radius:999px;font:600 .96rem "Inter",sans-serif;cursor:pointer;margin-top:18px;transition:transform .15s,box-shadow .25s}
+.b:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px rgba(217,164,65,.8)}
+.b:disabled{opacity:.6;cursor:wait}
+.d{border:1px solid var(--red);color:var(--red);background:none;border-radius:999px;padding:5px 14px;cursor:pointer;font:inherit;font-size:.86rem}
+.row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+p{white-space:pre-wrap;margin:8px 0}
+.st{min-height:1.4em;margin:12px 0 0;font-size:.94rem}.ok{color:var(--ok)}.er{color:var(--red)}
+a.pdf{display:inline-block;margin-top:6px;color:var(--cobalt);font-weight:600;text-decoration:none}
+[hidden]{display:none!important}
+
+input[type=password],select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit}
+.ai{display:inline-block;margin-top:4px;font-size:.9rem;color:var(--cobalt);font-weight:600;text-decoration:none}
+.ailink{display:inline-block;text-decoration:none}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:12px 0 0}
+.chk input{width:auto}
+section>h2:first-child{padding-bottom:10px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#D4A13F,transparent) 1;display:inline-block}
+
+/* hamburger drawer */
+header .w{gap:12px}
+.hb,.gear{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(217,164,65,.4);background:transparent;color:#F6EFDF;cursor:pointer;transition:all .2s;padding:0}
+.hb:hover,.gear:hover{background:var(--gold);color:#1A1405;border-color:transparent}
+.hb svg,.gear svg{width:20px;height:20px}
+.hd-r{display:flex;align-items:center;gap:10px;margin-left:auto}
+.who{margin-right:auto;margin-left:4px}
+.scrim{position:fixed;inset:0;background:rgba(6,10,22,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:linear-gradient(170deg,#0B1224,#142044 70%,#0D1630);color:#F6EFDF;z-index:50;transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;border-right:1px solid rgba(217,164,65,.3);padding-top:env(safe-area-inset-top,0px)}
+.drawer.on{transform:none;box-shadow:30px 0 60px -20px rgba(0,0,0,.6)}
+.dh{display:flex;align-items:center;gap:12px;padding:20px 20px 16px;border-bottom:1px solid rgba(217,164,65,.2)}
+.dh .who{margin:0}
+.dh .x{margin-left:auto;width:38px;height:38px}
+.dn{display:grid;align-content:start;grid-auto-rows:min-content;gap:4px;padding:14px 12px;overflow-y:auto;flex:1}
+.dn button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:14px;cursor:pointer;color:#C5CCE0;font:500 1rem "Inter",sans-serif;transition:background .2s,color .2s}
+.dn button:hover{background:rgba(255,255,255,.07);color:#fff}
+.dn button[aria-selected=true]{background:var(--gold);color:#1A1405;font-weight:600}
+.dn button:focus-visible{outline:3px solid #E6BD62;outline-offset:2px}
+.dn svg{width:20px;height:20px;flex:none}
+.dn .m{margin-left:auto;font-size:.82rem;color:inherit;opacity:.8}
+.df{padding:14px 12px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(217,164,65,.2);display:grid;gap:4px}
+.df a,.df button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:14px;cursor:pointer;color:#C5CCE0;font:500 1rem "Inter",sans-serif;text-decoration:none}
+.df a:hover,.df button:hover{background:rgba(255,255,255,.07);color:#fff}
+.df svg{width:20px;height:20px}
+.pt{display:flex;align-items:center;gap:12px;margin:26px 0 4px}
+.pt svg{width:30px;height:30px;color:var(--cobalt)}
+/* application / job type groups */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;font:500 .88rem "Inter",sans-serif;transition:all .2s}
+.chips button:hover{border-color:#D4A13F}
+.chips button[aria-pressed=true]{background:var(--gold);color:var(--on);border-color:transparent;font-weight:600}
+.chips b{font-weight:700;margin-left:4px;opacity:.75}
+.grp{margin-top:28px}
+.grp>h3{display:flex;align-items:center;gap:10px;font:600 1.5rem var(--display);margin:0 0 4px;padding-bottom:8px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#D4A13F,transparent) 1}
+.grp>h3 .n{font:600 .78rem "Inter",sans-serif;background:var(--gold);color:var(--on);border-radius:999px;padding:2px 10px}
+.tag{display:inline-block;font:600 .7rem "Inter",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-right:6px}
+.tabs{display:none}
+header .vw{white-space:nowrap}
+@media(max-width:560px){header .vw{display:none}}
+body{min-height:100vh;display:flex;flex-direction:column;padding-bottom:0}
+main.w{flex:1;width:100%;padding-bottom:48px}
+.af{background:#070C1A;border-top:1px solid rgba(217,164,65,.3);color:#A9B2CC;font-size:.88rem;padding:22px 0 calc(22px + env(safe-area-inset-bottom,0px))}
+.af .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.af a{color:#A9B2CC;text-decoration:none;margin-left:18px}.af a:first-child{margin-left:0}.af a:hover{color:#E6BD62}
+</style></head><body>
+<header><div class="w"><button class="hb" id="hb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="who"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D68C"/><stop offset=".5" stop-color="#D4A13F"/><stop offset="1" stop-color="#B07A1E"/></linearGradient></defs><path d="M16 2.5 4.5 7v8.2c0 7.1 4.9 12.6 11.5 14.3 6.6-1.7 11.5-7.2 11.5-14.3V7L16 2.5Z" stroke="url(#gg)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="12.5" r="3.6" fill="url(#gg)"/><path d="M9.6 22.2c1-3.4 3.5-5 6.4-5s5.4 1.6 6.4 5" stroke="url(#gg)" stroke-width="1.8" stroke-linecap="round"/></svg><span>Administrator<small>Talent Progress</small></span></div><div class="hd-r"><a class="vw" href="/" target="_blank" rel="noopener">View website</a><button class="gear" id="gear" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.2.62.8 1.03 1.46 1.03H21a2 2 0 1 1 0 4h-.09c-.66 0-1.26.41-1.51 1.03Z"/></svg></button></div></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Admin menu" aria-hidden="true">
+ <div class="dh"><div class="who"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D68C"/><stop offset=".5" stop-color="#D4A13F"/><stop offset="1" stop-color="#B07A1E"/></linearGradient></defs><path d="M16 2.5 4.5 7v8.2c0 7.1 4.9 12.6 11.5 14.3 6.6-1.7 11.5-7.2 11.5-14.3V7L16 2.5Z" stroke="url(#gg)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="12.5" r="3.6" fill="url(#gg)"/><path d="M9.6 22.2c1-3.4 3.5-5 6.4-5s5.4 1.6 6.4 5" stroke="url(#gg)" stroke-width="1.8" stroke-linecap="round"/></svg><span>Administrator<small>Talent Progress</small></span></div><button class="hb x" id="hx" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <nav class="dn" role="tablist" aria-label="Sections">
+  <button role="tab" id="t2" aria-selected="true" aria-controls="p2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12Z"/></svg>Messages <span id="cnt" class="m"></span></button>
+  <button role="tab" id="t4" aria-selected="false" aria-controls="p4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Applications <span id="cnt4" class="m"></span></button>
+  <button role="tab" id="t5" aria-selected="false" aria-controls="p5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Job openings</button>
+  <button role="tab" id="t1" aria-selected="false" aria-controls="p1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Notices and PDFs</button>
+  <button role="tab" id="t3" aria-selected="false" aria-controls="p3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.2.62.8 1.03 1.46 1.03H21a2 2 0 1 1 0 4h-.09c-.66 0-1.26.41-1.51 1.03Z"/></svg>Settings</button>
+ </nav>
+ <div class="df"><a href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>View website</a><button id="logout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</button></div>
+</aside>
+<main class="w">
+
+
+<section id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+ <div class="card">
+  <h2>Publish a notice</h2><div class="m">It appears on the website straight away. Attach a PDF if you want visitors to download it.</div>
+  <form id="nf">
+   <label for="nt">Title</label><input type="text" id="nt" maxlength="120" required>
+   <label for="nm">Message (optional)</label><textarea id="nm" rows="4" maxlength="2000"></textarea>
+   <label for="nfile">PDF (optional, up to 15 MB)</label><input type="file" id="nfile" accept="application/pdf,.pdf">
+   <button class="b" id="nb" type="submit">Publish notice</button>
+   <p class="st" id="ns" role="status"></p>
+  </form>
+ </div>
+ <div class="card"><h2>Need ideas? Get AI suggestions</h2><div class="m">Opens an AI assistant in a new tab with a ready-made request. Nothing from this panel is sent until you press Enter there.</div>
+  <label for="ait">What do you need?</label>
+  <select id="ait"><option value="notice">Notice ideas</option><option value="webinar">Webinar announcement</option><option value="policy">Policy update announcement</option><option value="post">LinkedIn post</option></select>
+  <label for="aix">Anything specific? (optional)</label><input type="text" id="aix" maxlength="300" placeholder="Topic, date or audience">
+  <a class="b ailink" id="aigo" target="_blank" rel="noopener" href="#">Open AI suggestions</a></div>
+ <h2 style="margin-top:28px">Published</h2>
+ <div id="nl">Loading…</div>
+</section>
+
+<section id="p2" role="tabpanel" aria-labelledby="t2">
+ <h2>Messages from the website</h2><div class="m">Everything sent through the contact form appears here, newest first.</div><div id="el">Loading…</div>
+</section>
+
+<section id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+ <h2>Applications</h2><div class="m">Resumes sent through the Careers section, grouped by industry, function, location or job type, and then by opening. Resumes are private: only a logged-in admin can download them.</div>
+ <div id="al">Loading…</div>
+</section>
+
+<section id="p5" role="tabpanel" aria-labelledby="t5" hidden>
+ <div class="card"><h2>Add a job opening</h2><div class="m">It appears in the Careers section of the website immediately.</div>
+  <form id="jf">
+   <label for="jt">Job title</label><input type="text" id="jt" maxlength="120" required>
+   <label for="jlc">Location</label><input type="text" id="jlc" maxlength="80" placeholder="e.g. Delhi, Remote">
+   <label for="jy">Type</label><select id="jy"><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option></select>
+   <label for="jin">Industry</label><select id="jin"></select>
+   <label for="jfn">Function</label><select id="jfn"></select>
+   <label class="chk"><input type="checkbox" id="jpop"> Show under &ldquo;Browse popular jobs&rdquo; on the website</label>
+   <label for="jd">Description</label><textarea id="jd" rows="4" maxlength="2000"></textarea>
+   <button class="b" id="jb" type="submit">Publish opening</button>
+   <p class="st" id="jst" role="status"></p>
+  </form></div>
+ <h2 style="margin-top:28px">Current openings</h2>
+ <div id="jlist">Loading…</div>
+</section>
+
+<section id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+ <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.2.62.8 1.03 1.46 1.03H21a2 2 0 1 1 0 4h-.09c-.66 0-1.26.41-1.51 1.03Z"/></svg><h2 style="margin:0">Settings</h2></div>
+ <div class="card"><h2>Login settings</h2><div class="m">Signed in as <b id="scur"></b>. Change the user ID and password used to open this admin panel.</div>
+  <form id="sf" autocomplete="off">
+   <label for="scp">Current password</label><input type="password" id="scp" required autocomplete="current-password">
+   <label for="snu">New user ID</label><input type="text" id="snu" required minlength="3" maxlength="40" autocomplete="username">
+   <label for="snp">New password (at least 8 characters)</label><input type="password" id="snp" required minlength="8" autocomplete="new-password">
+   <label for="snp2">Repeat new password</label><input type="password" id="snp2" required autocomplete="new-password">
+   <label class="chk"><input type="checkbox" id="sshow"> Show passwords</label>
+   <button class="b" id="sb" type="submit">Save new login</button>
+   <p class="st" id="ss" role="status"></p>
+  </form></div>
+ <div class="card"><h2>Website contact links</h2><div class="m">Shown on the website with their logos: the contact email, a floating WhatsApp button, and WhatsApp, LinkedIn, X and Instagram icons. Leave a field empty to hide that icon.</div>
+  <form id="lf">
+   <label for="lem">Contact email</label><input type="text" id="lem" maxlength="150">
+   <label for="lwa">WhatsApp number with country code (digits only, e.g. 919876543210)</label><input type="text" id="lwa" maxlength="20" inputmode="numeric">
+   <label for="lli">LinkedIn page or profile link</label><input type="text" id="lli" maxlength="200" placeholder="https://www.linkedin.com/...">
+   <label for="lx">X (Twitter) profile link</label><input type="text" id="lx" maxlength="200" placeholder="https://x.com/...">
+   <label for="lig">Instagram profile link</label><input type="text" id="lig" maxlength="200" placeholder="https://www.instagram.com/...">
+   <button class="b" id="lb" type="submit">Save links</button>
+   <p class="st" id="ls" role="status"></p>
+  </form></div>
+ <div class="card"><h2>Forgot the password?</h2><div class="m">On the server, delete the file data/admin.json and restart. The login from the .env file works again.</div></div>
+</section>
+</main>
+<footer class="af"><div class="w"><span>&copy; 2026 Talent Progress HR Advisory &middot; Administrator area</span><span><a href="/" target="_blank" rel="noopener">View website</a><a href="/contact" target="_blank" rel="noopener">Contact page</a></span></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const size=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const when=i=>new Date(i).toLocaleString();
+const dr=$('drawer'),sc=$('scrim');
+function menu(o){dr.classList.toggle('on',o);sc.classList.toggle('on',o);dr.setAttribute('aria-hidden',!o);$('hb').setAttribute('aria-expanded',o);if(o)dr.querySelector('[aria-selected=true]').focus();else $('hb').focus()}
+$('hb').onclick=()=>menu(true);$('hx').onclick=()=>menu(false);sc.onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))menu(false)});
+function tab(n){[1,2,3,4,5].forEach(i=>{$('t'+i).setAttribute('aria-selected',i===n);$('p'+i).hidden=i!==n});if(dr.classList.contains('on')){dr.classList.remove('on');sc.classList.remove('on');dr.setAttribute('aria-hidden',true);$('hb').setAttribute('aria-expanded',false)}window.scrollTo(0,0)}
+$('gear').onclick=()=>tab(3);
+$('logout').onclick=async()=>{try{await fetch('/api/admin/logout',{method:'POST'})}catch(e){}location.replace('/admin')};
+/* if the session ends, go back to the login page */
+const _f=window.fetch;window.fetch=async(...a)=>{const r=await _f(...a);if(r.status===401&&String(a[0]).includes('/api/admin/')&&!String(a[0]).includes('/login'))location.replace('/admin');return r};
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);$('t4').onclick=()=>tab(4);$('t5').onclick=()=>tab(5);
+
+async function loadNotices(){
+ const r=await fetch('/api/admin/notices');const d=await r.json();const l=$('nl');
+ if(!d.length){l.innerHTML='<div class="m">Nothing published yet.</div>';return}
+ l.innerHTML=d.map(n=>`<div class="card"><div class="row"><div><b>${esc(n.title)}</b><div class="m">${when(n.createdAt)}</div></div>
+ <button class="d" data-id="${esc(n.id)}">Delete</button></div>${n.message?`<p>${esc(n.message)}</p>`:''}
+ ${n.pdf?`<a class="pdf" href="/files/${esc(n.pdf.id)}?view=1" target="_blank" rel="noopener">${esc(n.pdf.name)} (${size(n.pdf.size)})</a>`:''}</div>`).join('');
+}
+$('nl').addEventListener('click',async e=>{const b=e.target.closest('button[data-id]');if(!b||!confirm('Delete this notice and its PDF? It will disappear from the website.'))return;
+ await fetch('/api/admin/notices?id='+encodeURIComponent(b.dataset.id),{method:'DELETE'});loadNotices()});
+
+$('nf').addEventListener('submit',async e=>{
+ e.preventDefault();const s=$('ns'),b=$('nb'),f=$('nfile').files[0];
+ s.className='st';
+ if(f&&(f.size>15*1024*1024)){s.className='st er';s.textContent='This file is larger than 15 MB. Compress it and try again.';return}
+ if(f&&!/\.pdf$/i.test(f.name)){s.className='st er';s.textContent='Choose a PDF file.';return}
+ b.disabled=true;s.textContent=f?'Uploading PDF…':'Publishing…';
+ try{
+  let pdf=null;
+  if(f){const r=await fetch('/api/admin/upload?name='+encodeURIComponent(f.name),{method:'POST',headers:{'Content-Type':'application/pdf'},body:f});
+   const d=await r.json();if(!r.ok)throw new Error(d.error||'Upload failed.');pdf=d}
+  const r2=await fetch('/api/admin/notices',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:$('nt').value,message:$('nm').value,pdf})});
+  const d2=await r2.json();if(!r2.ok)throw new Error(d2.error||'Could not publish.');
+  $('nf').reset();s.className='st ok';s.textContent='Published. Visitors can see it on the website now.';loadNotices();
+ }catch(err){s.className='st er';s.textContent=err.message}
+ b.disabled=false;
+});
+
+async function loadEnq(){
+ const r=await fetch('/api/admin/enquiries');const d=await r.json();const l=$('el');
+ $('cnt').textContent=d.length?'('+d.length+')':'';
+ if(!d.length){l.innerHTML='<div class="m">No messages yet.</div>';return}
+ l.innerHTML=d.map(e=>`<div class="card"><div class="row"><div><b>${esc(e.name)}</b> · <a href="mailto:${esc(e.email)}">${esc(e.email)}</a>${e.phone?' · '+esc(e.phone):''}
+ <div class="m">${when(e.createdAt)}</div></div><button class="d" data-id="${esc(e.id)}">Delete</button></div><p>${esc(e.message)}</p><a class="ai" target="_blank" rel="noopener" href="${aiReply(e.message)}">Draft a reply with AI</a></div>`).join('');
+}
+$('el').addEventListener('click',async e=>{const b=e.target.closest('button[data-id]');if(!b||!confirm('Delete this enquiry?'))return;
+ await fetch('/api/admin/enquiries?id='+encodeURIComponent(b.dataset.id),{method:'DELETE'});loadEnq()});
+
+/* AI suggestions: opens the assistant in a new tab with a prepared request */
+const AI_URL='https://chatgpt.com/?q=';
+
+const FIRM='a boutique HR consulting firm run by Shreyas Panot (MBA-HR) that helps growing businesses with hiring, HR policy, training and team structure';
+
+const TOP={
+ notice:'Suggest 5 website notice ideas for '+FIRM+'. For each give a title and a two-sentence message for clients.',
+ webinar:'Write a short website announcement for a free webinar from '+FIRM+'. Include a title, a two-sentence description and 3 agenda bullets.',
+ policy:'Write a short notice for the website of '+FIRM+' announcing an updated HR policy document that clients can download as a PDF. Keep it friendly and clear.',
+ post:'Write a LinkedIn post for '+FIRM+' sharing a practical HR tip for founders. Keep it under 120 words.'
+};
+
+const aiReply=m=>AI_URL+encodeURIComponent(
+ 'Draft a short, warm and professional reply from '+FIRM+
+ ' to this enquiry received through the website contact form. Suggest a short intro call. Enquiry: "'+
+ String(m).slice(0,1500)+'"'
+);
+function aiLink(){const x=$('aix').value.trim();return AI_URL+encodeURIComponent(TOP[$('ait').value]+(x?' Extra context: '+x:''))}
+['ait','aix'].forEach(i=>$(i).addEventListener('input',()=>{$('aigo').href=aiLink()}));
+$('aigo').addEventListener('click',()=>{$('aigo').href=aiLink()});$('aigo').href=aiLink();
+
+/* login settings */
+fetch('/api/admin/settings').then(r=>r.json()).then(d=>{$('scur').textContent=d.user;$('snu').value=d.user}).catch(()=>{});
+$('sshow').onchange=e=>{['scp','snp','snp2'].forEach(i=>$(i).type=e.target.checked?'text':'password')};
+$('sf').addEventListener('submit',async e=>{
+ e.preventDefault();const s=$('ss'),b=$('sb'),nu=$('snu').value.trim(),np=$('snp').value;
+ const bad=m=>{s.className='st er';s.textContent=m};
+ if(!/^[A-Za-z0-9._@-]{3,40}$/.test(nu))return bad('User ID must be 3 to 40 characters: letters, numbers and . _ @ -');
+ if(np.length<8)return bad('Password must be at least 8 characters.');
+ if(np!==$('snp2').value)return bad('The two new passwords do not match.');
+ b.disabled=true;s.className='st';s.textContent='Saving…';
+ try{const r=await fetch('/api/admin/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({currentPassword:$('scp').value,newUser:nu,newPassword:np})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not save.');
+  s.className='st ok';s.textContent='Saved. Log in again with your new user ID and password.';setTimeout(()=>location.reload(),2500);
+ }catch(err){bad(err.message);b.disabled=false}
+});
+
+/* applications */
+let appData=[],appBy='industry',appFilter='all';
+const GB={industry:['Industry','jobIndustry'],function:['Function','jobFunction'],location:['Location','jobLocation'],type:['Job type','jobType']};
+const NONE='General (resume drop)';
+const keyOf=a=>(a[GB[appBy][1]]||'').trim()||NONE;
+const appCard=a=>`<div class="card"><div class="row"><div><b>${esc(a.name)}</b> · <a href="mailto:${esc(a.email)}">${esc(a.email)}</a>${a.phone?' · '+esc(a.phone):''}
+ <div class="m">${when(a.createdAt)}</div><div style="margin-top:6px"><b style="font-size:.92rem">${esc(a.jobTitle||'General application')}</b></div>
+ <div style="margin-top:6px">${[a.jobType,a.jobIndustry,a.jobFunction,a.jobLocation].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div><button class="d" data-id="${esc(a.id)}">Delete</button></div>
+ ${a.note?`<p>${esc(a.note)}</p>`:''}
+ <a class="pdf" href="${window.resumeUrl?resumeUrl(a.id):'/api/admin/resume?id='+encodeURIComponent(a.id)}" target="_blank" rel="noopener">Download resume: ${esc(a.resume.name)} (${size(a.resume.size)})</a></div>`;
+function renderApps(){
+ const l=$('al');
+ if(!appData.length){l.innerHTML='<div class="m">No applications yet.</div>';return}
+ const order={industry:META.industries,function:META.functions,type:META.types,location:[]}[appBy]||[];
+ const counts={};appData.forEach(a=>{const k=keyOf(a);counts[k]=(counts[k]||0)+1});
+ const names=[...order.filter(n=>counts[n]),...Object.keys(counts).filter(n=>!order.includes(n)&&n!==NONE).sort(),...(counts[NONE]?[NONE]:[])];
+ if(appFilter!=='all'&&!counts[appFilter])appFilter='all';
+ const by=Object.keys(GB).map(k=>`<button type="button" data-by="${k}" aria-pressed="${appBy===k}">${GB[k][0]}</button>`).join('');
+ const chips=['all',...names].map(t=>`<button type="button" data-f="${esc(t)}" aria-pressed="${appFilter===t}">${t==='all'?'All':esc(t)}<b>${t==='all'?appData.length:counts[t]}</b></button>`).join('');
+ const show=appFilter==='all'?names:[appFilter];
+ const body=show.map(t=>{const g=appData.filter(a=>keyOf(a)===t);
+  const byJob={};g.forEach(a=>{const j=a.jobTitle||'General application';(byJob[j]=byJob[j]||[]).push(a)});
+  return`<div class="grp"><h3>${esc(t)} <span class="n">${g.length}</span></h3>`+Object.keys(byJob).map(j=>`<div class="m" style="margin:14px 0 0;font-weight:600">${esc(j)} (${byJob[j].length})</div>`+byJob[j].map(appCard).join('')).join('')+'</div>'}).join('');
+ l.innerHTML=`<div class="m" style="margin-top:18px">Group applications by</div><div class="chips" role="group" aria-label="Group by">${by}</div><div class="m">Show</div><div class="chips" role="group" aria-label="Filter">${chips}</div>`+body;
+}
+$('al').addEventListener('click',e=>{const g=e.target.closest('button[data-by]');if(g){appBy=g.dataset.by;appFilter='all';renderApps();return}const c=e.target.closest('button[data-f]');if(c){appFilter=c.dataset.f;renderApps()}});
+async function loadApps(){
+ const r=await fetch('/api/admin/applications');appData=await r.json();
+ $('cnt4').textContent=appData.length?'('+appData.length+')':'';
+ renderApps();
+}
+$('al').addEventListener('click',e=>{const c=e.target.closest('button[data-f]');if(c){appFilter=c.dataset.f;renderApps()}});
+async function loadApps(){
+ const r=await fetch('/api/admin/applications');appData=await r.json();
+ $('cnt4').textContent=appData.length?'('+appData.length+')':'';
+ renderApps();
+}
+$('al').addEventListener('click',async e=>{const b=e.target.closest('button[data-id]');if(!b||!confirm('Delete this application and its resume?'))return;
+ await fetch('/api/admin/applications?id='+encodeURIComponent(b.dataset.id),{method:'DELETE'});loadApps()});
+
+/* job categories (same lists the website uses) */
+let META={industries:[],functions:[],types:['Full-time','Part-time','Contract','Internship']};
+fetch('/api/job-meta').then(r=>r.json()).then(m=>{META=m;
+ $('jin').innerHTML=m.industries.map(v=>`<option>${esc(v)}</option>`).join('');
+ $('jfn').innerHTML=m.functions.map(v=>`<option>${esc(v)}</option>`).join('');renderApps()}).catch(()=>{});
+/* job openings */
+async function loadAdminJobs(){
+ const r=await fetch('/api/admin/jobs');const d=await r.json();const l=$('jlist');
+ if(!d.length){l.innerHTML='<div class="m">No openings yet.</div>';return}
+ l.innerHTML=d.map(j=>`<div class="card"><div class="row"><div><b>${esc(j.title)}</b><div class="m"><span class="tag">${esc(j.type)}</span><span class="tag">${esc(j.industry||'Other')}</span><span class="tag">${esc(j.function||'Other')}</span>${j.popular?'<span class="tag">Popular</span>':''} · ${esc(j.location||'Location not set')} · ${when(j.createdAt)}</div></div><button class="d" data-id="${esc(j.id)}">Delete</button></div>${j.description?`<p>${esc(j.description)}</p>`:''}</div>`).join('');
+}
+$('jlist').addEventListener('click',async e=>{const b=e.target.closest('button[data-id]');if(!b||!confirm('Delete this job opening?'))return;
+ await fetch('/api/admin/jobs?id='+encodeURIComponent(b.dataset.id),{method:'DELETE'});loadAdminJobs()});
+$('jf').addEventListener('submit',async e=>{
+ e.preventDefault();const s=$('jst'),b=$('jb');s.className='st';b.disabled=true;s.textContent='Publishing…';
+ try{const r=await fetch('/api/admin/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:$('jt').value,location:$('jlc').value,type:$('jy').value,industry:$('jin').value,function:$('jfn').value,popular:$('jpop').checked,description:$('jd').value})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not publish.');
+  $('jf').reset();s.className='st ok';s.textContent='Published. It is on the website now.';loadAdminJobs();
+ }catch(err){s.className='st er';s.textContent=err.message}
+ b.disabled=false});
+
+/* website contact links */
+fetch('/api/site').then(r=>r.json()).then(c=>{$('lem').value=c.email||'';$('lwa').value=c.whatsapp||'';$('lli').value=c.linkedin||'';$('lx').value=c.x||'';$('lig').value=c.instagram||''}).catch(()=>{});
+$('lf').addEventListener('submit',async e=>{
+ e.preventDefault();const s=$('ls'),b=$('lb');s.className='st';b.disabled=true;s.textContent='Saving…';
+ try{const r=await fetch('/api/admin/site',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('lem').value,whatsapp:$('lwa').value,linkedin:$('lli').value,x:$('lx').value,instagram:$('lig').value})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not save.');
+  s.className='st ok';s.textContent='Saved. Visitors see the new links now.';
+ }catch(err){s.className='st er';s.textContent=err.message}
+ b.disabled=false});
+loadNotices();loadEnq();loadApps();loadAdminJobs();
+</script></body></html>
