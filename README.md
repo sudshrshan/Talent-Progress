@@ -14,7 +14,7 @@ Zero-dependency Node.js site: public website + contact API + password-protected 
 - **Applications:** resumes (PDF, DOC, DOCX, up to 5 MB) sent from the Careers section. Resumes are private and can only be downloaded by a logged-in admin.
 - **Job openings:** add or remove roles shown on the website's Careers section. Visitors can apply to a role or share a resume for future roles.
 - **Notices and PDFs:** also has an "AI suggestions" box that opens an AI assistant with a ready-made request (change `AI_URL` in `public/admin.html` to use a different assistant).
-- **Settings:** set the website contact email and the WhatsApp, LinkedIn, X and Instagram links (shown as logo icons in the contact area and footer, plus a floating WhatsApp button; an icon stays hidden until you fill in its link), and change the admin user ID and password. The new login is stored hashed in `data/admin.json` and replaces the .env login. If you forget it, delete `data/admin.json` and restart: the .env login works again.
+- **Settings:** set the website contact email and the WhatsApp, LinkedIn, X and Instagram links (shown as logo icons in the contact area and footer, plus a floating WhatsApp button; an icon stays hidden until you fill in its link), and change the admin user ID and password. 
 - After 20 failed logins an IP is locked out for 10 minutes.
 
 ## Data
