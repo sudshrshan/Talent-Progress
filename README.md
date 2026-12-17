@@ -19,4 +19,3 @@ Zero-dependency Node.js site: public website + contact API + password-protected 
 ## Data
 Everything is stored in `data/` (including `resumes/`, `jobs.json`, `applications.json`, `site.json`) (`enquiries.json`, `notices.json`, `uploads/`). Back this folder up, and use a persistent disk when deploying. Serve over HTTPS because admin uses Basic auth.
 
-Edit copy in `public/index.html` (firm name, services, contact email).
