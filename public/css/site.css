@@ -363,8 +363,8 @@ footer .fsoc a:hover{color:var(--saffron);border-color:var(--saffron)}
 /* home hero: two-slide intro */
 .hero .hg{grid-template-columns:1fr}
 .hsw{position:relative;display:grid;max-width:860px;padding-bottom:44px}
-.hsl{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity 2s,transform 2s,visibility 0s 2s}
-.hsl.on{opacity:1;visibility:visible;transform:none;transition:opacity 2s 2s,transform 2s 2s}
+.hsl{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .8s,transform .8s,visibility 0s .8s}
+.hsl.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s .8s,transform .8s .8s}
 .hsl .h1{font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,6vw,5rem);line-height:1.02;letter-spacing:-.02em;margin:0}
 .hsl .h1 .gt{color:#E6BD62}
 .hdots{position:absolute;left:0;bottom:0;display:flex;gap:10px}
